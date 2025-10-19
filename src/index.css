@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg transition-colors;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-md p-6;
+  }
+  
+  .input {
+    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none;
+  }
+}
+
+/* Invoice Container */
+#invoice-container {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+}
+
+/* Print Styles */
+@media print {
+  /* Hide everything by default */
+  body * {
+    visibility: hidden;
+  }
+  
+  /* Show only the invoice container and its children */
+  #invoice-container,
+  #invoice-container * {
+    visibility: visible;
+  }
+  
+  /* Position invoice at top of page */
+  #invoice-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  
+  /* Remove shadows and adjust spacing for print */
+  .card {
+    box-shadow: none !important;
+    padding: 1rem !important;
+  }
+  
+  /* Ensure single page */
+  @page {
+    size: A4;
+    margin: 0.5cm;
+  }
+  
+  /* Prevent page breaks inside elements */
+  .card, table, .no-break {
+    page-break-inside: avoid;
+  }
+  
+  /* Hide print button and other UI elements */
+  .print\\:hidden {
+    display: none !important;
+  }
+}
